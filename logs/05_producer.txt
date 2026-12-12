@@ -1,0 +1,11 @@
+Отправитель | 150 вакансий из batch_vacancies.jsonl -> топик vacancies (localhost:9092)
+  [14:40:35] #  1 vacancy_id 107279601 -> offset 0  Ведущий специалист
+  [14:40:35] #  2 vacancy_id 107275588 -> offset 1  Преподаватель/Учитель по Python/Репетитор IT курсо
+  [14:40:35] #  3 vacancy_id 107158361 -> offset 2  Python разработчик/программист
+  [14:40:39] # 25 vacancy_id 106843115 -> offset 24  Backend разработчик (Python DRF)
+  [14:40:42] # 50 vacancy_id 106580102 -> offset 49  Senior ML Engineer (NLP, LLM)
+  [14:40:46] # 75 vacancy_id 106088180 -> offset 74  Разработчик Python
+  [14:40:49] #100 vacancy_id 100585662 -> offset 99  Python Developer (Payments)
+  [14:40:53] #125 vacancy_id 107246784 -> offset 124  Python developer (Senior)
+  [14:40:57] #150 vacancy_id 105637960 -> offset 149  Python Fullstack разработчик (Junior)
+Отправлено 150 сообщений за 22.2 с, offset 0–149

@@ -1,0 +1,75 @@
+Монитор: группы decision-service и iceberg-sink, таблица stream.vacancy_answers, опрос каждые 10 с
+  время    вакансий прочитано  LAG активен | ответов записано  LAG | Iceberg сквозной | вак/мин | GPU, %
+  14:40:26        —         —    —     нет |       0        —    — |       0        — |    0.0 |     1
+
+  > kafka-consumer-groups.sh --describe --group decision-service
+    Error: Consumer group 'decision-service' does not exist.
+  > kafka-consumer-groups.sh --describe --group iceberg-sink
+    GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+    iceberg-sink    answers         0          -               0               -               rdkafka-af3cd4d5-3c06-4627-87d0-d42ad8bb2fcb /172.18.0.1     rdkafka
+
+  14:40:38        —         —    —     нет |       0        —    — |       0        — |    0.0 |     0
+  14:40:51        —         —    —     нет |       0        —    — |       0        — |    0.0 |     0
+  14:41:04        —         —    —     нет |       0        —    — |       0        — |    0.0 |     2
+  14:41:17        —         —    —     нет |       0        —    — |       0        — |    0.0 |     0
+  14:41:30        —         —    —     нет |       0        —    — |       0        — |    0.0 |     0
+  14:41:42      150        15  135      да |      18       10    8 |      10      140 |   14.0 |    99
+
+  > kafka-consumer-groups.sh --describe --group decision-service
+    GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+    decision-service vacancies       0          15              150             135             rdkafka-e6d859f6-3624-4fc4-85f0-0bc7aaaac09e /172.18.0.1     rdkafka
+  > kafka-consumer-groups.sh --describe --group iceberg-sink
+    GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+    iceberg-sink    answers         0          10              18              8               rdkafka-af3cd4d5-3c06-4627-87d0-d42ad8bb2fcb /172.18.0.1     rdkafka
+
+  14:41:55      150        33  117      да |      36       28    8 |      28      122 |   30.7 |    88
+  14:42:08      150        52   98      да |      54       53    1 |      53       97 |   48.4 |    74
+  14:42:21      150        72   78      да |      74       71    3 |      71       79 |   66.7 |    72
+  14:42:34      150        77   73     нет |      77       77    0 |      77       73 |   71.4 |     1
+  14:42:47      150        77   73     нет |      77       77    0 |      77       73 |   57.6 |    16
+  14:43:00      150        77   73     нет |      77       77    0 |      77       73 |   41.0 |     6
+
+  > kafka-consumer-groups.sh --describe --group decision-service
+    GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+    decision-service vacancies       0          77              150             73              -               -               -
+  > kafka-consumer-groups.sh --describe --group iceberg-sink
+    GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+    iceberg-sink    answers         0          77              77              0               rdkafka-af3cd4d5-3c06-4627-87d0-d42ad8bb2fcb /172.18.0.1     rdkafka
+
+  14:43:13      150        77   73     нет |      77       77    0 |      77       73 |   23.3 |     2
+  14:43:26      150        77   73     нет |      77       77    0 |      77       73 |    4.7 |     2
+  14:43:38      150        77   73     нет |      77       77    0 |      77       73 |    0.0 |     3
+  14:43:51      150        77   73     нет |      77       77    0 |      77       73 |    0.0 |     4
+  14:44:04      150        77   73     нет |      77       77    0 |      77       73 |    0.0 |    44
+  14:44:17      150        77   73     нет |      77       77    0 |      77       73 |    0.0 |    11
+
+  > kafka-consumer-groups.sh --describe --group decision-service
+    GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+    decision-service vacancies       0          77              150             73              -               -               -
+  > kafka-consumer-groups.sh --describe --group iceberg-sink
+    GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+    iceberg-sink    answers         0          77              77              0               rdkafka-af3cd4d5-3c06-4627-87d0-d42ad8bb2fcb /172.18.0.1     rdkafka
+
+  14:44:30      150        77   73     нет |      77       77    0 |      77       73 |    0.0 |     3
+  14:44:42      150        77   73     нет |      77       77    0 |      77       73 |    0.0 |     1
+  14:44:55      150        77   73     нет |      77       77    0 |      77       73 |    0.0 |     4
+  14:45:08      150        77   73     нет |      77       77    0 |      77       73 |    0.0 |    99
+  14:45:21      150        93   57      да |      96       94    2 |      94       56 |   14.9 |    99
+  14:45:34      150       114   36      да |     117      112    5 |     112       38 |   34.3 |    93
+
+  > kafka-consumer-groups.sh --describe --group decision-service
+    GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+    decision-service vacancies       0          114             150             36              rdkafka-ef2146bd-b5ec-404e-836d-9d3e5a065ef0 /172.18.0.1     rdkafka
+  > kafka-consumer-groups.sh --describe --group iceberg-sink
+    GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+    iceberg-sink    answers         0          112             117             5               rdkafka-af3cd4d5-3c06-4627-87d0-d42ad8bb2fcb /172.18.0.1     rdkafka
+
+  14:45:47      150       136   14      да |     138      138    0 |     138       12 |   54.5 |    71
+  14:46:00      150       150    0      да |     150      150    0 |     150        0 |   67.6 |     5
+
+Все 150 ответов в Iceberg, лаги групп равны 0. Итоговый вывод утилиты:
+    GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+    decision-service vacancies       0          150             150             0               rdkafka-ef2146bd-b5ec-404e-836d-9d3e5a065ef0 /172.18.0.1     rdkafka
+    GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+    iceberg-sink    answers         0          150             150             0               rdkafka-af3cd4d5-3c06-4627-87d0-d42ad8bb2fcb /172.18.0.1     rdkafka
+Наибольший лаг decision-service: 135; ряд метрик: outputs/metrics_timeline.csv

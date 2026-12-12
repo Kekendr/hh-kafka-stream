@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "answer.schema.json",
+  "title": "Сообщение топика answers: ответ модели по одной вакансии",
+  "type": "object",
+  "properties": {
+    "vacancy_id": {"type": "integer", "description": "номер вакансии hh.ru"},
+    "grade": {"type": "string", "enum": ["junior", "middle", "senior", "lead"], "description": "грейд специалиста"},
+    "work_format": {"type": "string", "enum": ["офис", "гибрид", "удалённо", "не указано"], "description": "формат работы"},
+    "model": {"type": "string", "description": "название использованной модели"},
+    "answered_at": {"type": "string", "format": "date-time", "description": "время ответа, ISO 8601"},
+    "grade_confidence": {"type": "number", "minimum": 0, "maximum": 1,
+                         "description": "вероятность выбранного грейда, усреднённая по частям текста (дополнительное поле)"},
+    "work_format_confidence": {"type": "number", "minimum": 0, "maximum": 1,
+                               "description": "вероятность выбранного формата в части, давшей итог (дополнительное поле)"},
+    "chunks": {"type": "integer", "minimum": 1, "description": "на сколько частей разрезано описание (дополнительное поле)"},
+    "inference_ms": {"type": "integer", "minimum": 0, "description": "время запросов к модели, мс (дополнительное поле)"}
+  },
+  "required": ["vacancy_id", "grade", "work_format", "model", "answered_at"],
+  "additionalProperties": false
+}

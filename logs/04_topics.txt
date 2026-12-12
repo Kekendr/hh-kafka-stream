@@ -1,0 +1,26 @@
+Этап 2. Kafka localhost:9092: брокеров 1, кластер 5L6g3nShT-eMCtK--X86sw
+Очистка прошлого прогона:
+  удалены топики: vacancies, answers
+Создан топик vacancies
+Создан топик answers
+
+Топик vacancies: партиций 1, реплик 1, retention.ms=604800000 (7 дней), cleanup.policy=delete
+  схема: schemas/vacancy.schema.json — Сообщение топика vacancies: одна вакансия варианта 2
+    vacancy_id               integer                                                    обязательное
+    name                     string                                                     обязательное
+    description              string                                                     обязательное
+    sent_at                  string                                                     обязательное
+    published_at             string                                                     дополнительное
+    batch_rank               integer                                                    дополнительное
+
+Топик answers: партиций 1, реплик 1, retention.ms=604800000 (7 дней), cleanup.policy=delete
+  схема: schemas/answer.schema.json — Сообщение топика answers: ответ модели по одной вакансии
+    vacancy_id               integer                                                    обязательное
+    grade                    string, одно из ['junior', 'middle', 'senior', 'lead']     обязательное
+    work_format              string, одно из ['офис', 'гибрид', 'удалённо', 'не указано'] обязательное
+    model                    string                                                     обязательное
+    answered_at              string                                                     обязательное
+    grade_confidence         number                                                     дополнительное
+    work_format_confidence   number                                                     дополнительное
+    chunks                   integer                                                    дополнительное
+    inference_ms             integer                                                    дополнительное
